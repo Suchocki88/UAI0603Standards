@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6.3 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #764ba2;
+        }
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+            .container {
+                height: auto;
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <div class="lesson-info">Chapter 6, Lesson 6.3: AI in Criminal Justice (Discussion Day)</div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">Print Standards</button>
+        
+        <div class="content">
+            <div class="intro">
+                <p><strong>Lesson 6.3</strong> is a Discussion Day where students examine how algorithmic risk assessment tools operate in criminal justice settings. Students analyze competing definitions of fairness, consider multiple stakeholder perspectives, and connect the behavior of these high-stakes systems to Chapter 4's concepts about training data and defaults. This lesson emphasizes critical analysis, collaborative discussion, perspective-taking, and evidence-based reasoning—competencies addressed across multiple state and national standards frameworks.</p>
+            </div>
+            
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses social studies analysis, speaking and listening, and critical thinking standards through structured discussion of AI in high-stakes decision-making contexts.
+                    </div>
+                    
+                    <h3>English Language Arts - Grade 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.11</div>
+                        <div class="standard-description">Compose correspondence that reflects an opinion, registers a complaint, or requests information in a business or friendly structure.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Field journal reflections require students to compose reasoned responses that reflect informed opinions on fairness tradeoffs, supported by evidence from the lesson's case study.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.24</div>
+                        <div class="standard-description">Listen actively, ask relevant questions to clarify information, and make pertinent comments.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Think-Pair-Share and small group activities require active listening, questioning partners about their reasoning, and contributing relevant observations about fairness measures and stakeholder perspectives.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.25</div>
+                        <div class="standard-description">Follow and give complex oral instructions to perform specific tasks or answer questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students follow multi-step discussion protocols (Think-Pair-Share, perspective card activities) and articulate complex reasoning about how AI systems learn from data.</div>
+                    </div>
+                    
+                    <h3>Social Studies - Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.15</div>
+                        <div class="standard-description">Analyze the impact of political changes on the American system of government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students analyze how algorithmic tools impact judicial decision-making processes, examining how technology intersects with constitutional principles of due process and equal protection.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.19</div>
+                        <div class="standard-description">Evaluate a U.S. government policy or court procedure to determine if it meets the criteria of the Bill of Rights for due process and equal protection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students evaluate risk assessment tools against fairness criteria, considering whether algorithmic decision-making meets standards for due process when defendants cannot see how scores are calculated.</div>
+                    </div>
+                    
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">TA.126.33.c.1</div>
+                        <div class="standard-description">Demonstrate professional written, verbal, and electronic communication skills.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students articulate complex concepts about algorithmic fairness clearly in both verbal discussions and written field journal reflections.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California Common Core State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses speaking/listening, writing, and history-social science analysis standards through collaborative discussion of AI in the justice system.
+                    </div>
+                    
+                    <h3>Speaking and Listening - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Think-Pair-Share and small group perspective activities require students to build on partners' ideas about fairness while clearly expressing their own reasoning about tradeoffs.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Perspective card activity explicitly requires students to inhabit and articulate viewpoints different from their own, then synthesize how different stakeholders experience the same algorithmic tool.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Group share-outs require students to present their assigned perspective's key insights concisely and support claims with evidence from the COMPAS case study.</div>
+                    </div>
+                    
+                    <h3>Writing Standards</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning and relevant and sufficient evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Field journal prompts require students to argue for their position on fairness tradeoffs using reasoning grounded in the lesson's case study evidence.</div>
+                    </div>
+                    
+                    <h3>History-Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.2.5</div>
+                        <div class="standard-description">Discuss the meaning and importance of a free and responsible press.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> The COMPAS case study demonstrates investigative journalism's role in algorithmic accountability—the 2016 public investigation enabled the analysis students examine.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses communication, critical thinking, and civics standards through analysis of AI decision-making in the justice system.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.1.3</div>
+                        <div class="standard-description">Write arguments to support claims based on an analysis of a topic or text using valid reasoning, credible evidence from sources, and acknowledging counterclaims.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Field journal reflections require argumentative writing that acknowledges competing fairness definitions and explains why reasonable people might prioritize different measures.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.2.1</div>
+                        <div class="standard-description">Present information orally, with a logical organization, coherent focus, and credible evidence, while employing effective rhetorical devices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Group presentations require students to present their assigned perspective logically, using evidence from the reading to support their stakeholder's viewpoint.</div>
+                    </div>
+                    
+                    <h3>Civics and Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.CG.2.10</div>
+                        <div class="standard-description">Analyze the impact of the 14th Amendment on the constitutional development of rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Discussion of algorithmic fairness connects to equal protection principles—students examine whether risk assessments with different error distributions across groups raise equal protection concerns.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.CG.2.11</div>
+                        <div class="standard-description">Evaluate how the 14th Amendment has been interpreted to regulate government action.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students evaluate government use of algorithmic tools through the lens of due process, examining transparency and accountability in automated decision-making.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses speaking/listening, social studies practices, and civic engagement standards through structured analysis of AI in criminal justice.
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Multiple discussion structures (Think-Pair-Share, perspective groups, whole-class synthesis) require students to build collaboratively on peers' ideas about fairness and algorithmic accountability.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12W1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Field journal reflections require written arguments about which fairness measure matters most, supported by evidence and reasoning from the COMPAS case study.</div>
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSP.A2</div>
+                        <div class="standard-description">Identify, describe, and evaluate multiple perspectives on a given historical experience.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Perspective card activity explicitly requires students to analyze and articulate multiple stakeholder viewpoints on the same algorithmic tool.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSP.C4</div>
+                        <div class="standard-description">Recognize the relationships between geography, economics, civics, and history.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students connect historical patterns in criminal justice data to current algorithmic outputs, recognizing how past practices shape present-day tool behavior.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses civics, reading/writing, and speaking/listening standards through analysis of AI in government decision-making.
+                    </div>
+                    
+                    <h3>Civics and Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.1.12.D</div>
+                        <div class="standard-description">Evaluate state and federal court processes in relation to protection of citizen rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students evaluate how algorithmic risk assessments interact with court processes and examine implications for defendants' rights to transparent, fair proceedings.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.2.12.A</div>
+                        <div class="standard-description">Analyze the principles and ideals that shape the rights and responsibilities of citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Discussion of fairness tradeoffs requires students to analyze how principles of equality and due process apply to algorithmic decision-making.</div>
+                    </div>
+                    
+                    <h3>Reading, Writing, Speaking, Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.A</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas while expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Multiple discussion formats require students to listen actively, build on peers' contributions, and articulate their own reasoning about complex fairness questions.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses social science inquiry, English language arts, and civic engagement standards through structured discussion of AI in the justice system.
+                    </div>
+                    
+                    <h3>Social Science Inquiry Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.5.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to support claims, noting evidentiary limitations.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students draw on the COMPAS case study to support claims about fairness while recognizing limitations—the tool's creators disputed parts of the analysis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.6.9-12</div>
+                        <div class="standard-description">Construct and evaluate explanations and arguments using multiple sources and perspectives.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Perspective card activity requires students to construct arguments from assigned viewpoints, then evaluate how different perspectives lead to different conclusions about the same tool.</div>
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.CV.2.9-12</div>
+                        <div class="standard-description">Evaluate the opportunities and limitations of participation in elections, voting, and the electoral process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students evaluate how algorithmic tools affect citizens' participation in judicial processes, examining transparency and accountability in government decision-making.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses social studies skills, English language arts, and civic participation standards through analysis of AI in criminal justice.
+                    </div>
+                    
+                    <h3>Social Studies Skills and Methods</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.SM.9-12.2</div>
+                        <div class="standard-description">Analyze primary and secondary sources to evaluate the credibility and authenticity of sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students analyze the COMPAS case study, recognizing that both the researchers' analysis and the company's response offer credible but different interpretations of the same data.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.SM.9-12.5</div>
+                        <div class="standard-description">Develop a claim and cite evidence to support the claim.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Field journal prompts require students to develop claims about fairness tradeoffs and support them with evidence from the lesson's case study.</div>
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.11</div>
+                        <div class="standard-description">Analyze how governments protect rights and define responsibilities of citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students analyze how algorithmic tools in courts may protect or compromise citizens' rights, examining the tension between efficiency and individual consideration.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses English language arts, civics/government, and information literacy standards through collaborative analysis of AI decision-making.
+                    </div>
+                    
+                    <h3>English Language Arts - Writing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12W1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Field journal reflections require students to write arguments supporting their position on fairness tradeoffs, using evidence from the COMPAS case study.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Think-Pair-Share and perspective activities require students to build on partners' reasoning while clearly expressing their own analysis of fairness measures.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1d</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Whole-class synthesis explicitly requires students to identify where stakeholder perspectives aligned and conflicted, synthesizing insights across viewpoints.</div>
+                    </div>
+                    
+                    <h3>Civics/Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSCG6</div>
+                        <div class="standard-description">Analyze the meaning of due process of law as expressed in the United States Constitution.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students analyze how algorithmic risk assessments interact with due process principles, examining whether defendants can meaningfully understand or challenge scores that influence their cases.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses English language arts, civics, and critical thinking standards through analysis of AI in government decision-making.
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RL.11-12.1</div>
+                        <div class="standard-description">Cite strong textual evidence to support analysis of what the text says explicitly as well as inferences drawn from the text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students cite evidence from the Key Concepts reading to support their analysis of how risk assessments learn from data and why fairness measures conflict.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions, building on others' ideas and expressing their own clearly.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Multiple discussion structures require active collaboration, with students building on peers' insights about fairness while articulating their own reasoning.</div>
+                    </div>
+                    
+                    <h3>Civic Literacy</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CL.C&G.2.5</div>
+                        <div class="standard-description">Evaluate the judicial branch's role in the policymaking process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students evaluate how algorithmic tools influence judicial decision-making, examining the interaction between technology and judicial discretion.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses social studies practices, English language arts, and civic engagement standards through discussion of AI in the justice system.
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P1.1</div>
+                        <div class="standard-description">Use appropriate strategies to read and analyze social studies texts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students read and analyze the Key Concepts text about risk assessments, identifying key arguments and connecting technical concepts to broader social implications.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">P2.3</div>
+                        <div class="standard-description">Know how to find and organize information from a variety of sources; analyze, interpret, and evaluate the information for soundness.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students analyze information from the COMPAS case study, evaluating the soundness of different interpretations of the same accuracy data.</div>
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C3.6.1</div>
+                        <div class="standard-description">Explain how federal, state, and local courts function.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students examine how pretrial risk assessments function within court processes, understanding the role of these tools in judicial decision-making.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses English, government, and critical thinking standards through analysis of AI in judicial decision-making.
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1</div>
+                        <div class="standard-description">Make planned oral presentations independently and in small groups, with attention to audience and purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Group share-outs require students to present their assigned perspective's insights clearly, adapting their communication to help classmates understand different stakeholder viewpoints.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.5</div>
+                        <div class="standard-description">Read and analyze a variety of nonfiction texts, including arguments and informational texts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students read and analyze informational text about risk assessments, identifying how the text presents evidence and structures its argument about training data and fairness.</div>
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.5</div>
+                        <div class="standard-description">The student will apply social science skills to understand the federal judiciary.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students apply analytical skills to understand how algorithmic tools function within the judicial system, examining implications for due process and equal protection.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses social studies skills, English language arts, and civic engagement standards through collaborative analysis of AI in government.
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS1.9-12</div>
+                        <div class="standard-description">Analyze positions and evidence supporting an issue or event.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students analyze multiple positions on algorithmic fairness, examining the evidence each stakeholder perspective uses to support their view of risk assessment tools.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS3.9-12</div>
+                        <div class="standard-description">Deliberate public issues.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> The lesson structure models deliberation of a public issue—students examine evidence, consider multiple perspectives, and reason through tradeoffs without requiring a single "correct" answer.</div>
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C4.11-12.1</div>
+                        <div class="standard-description">Analyze and evaluate ways of influencing national, state, and local governments and international organizations to establish or preserve individual rights and/or promote the common good.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students analyze how algorithmic transparency and accountability measures might preserve individual rights in the justice system.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 emphasizes collaborative discussion, critical analysis, and evidence-based reasoning through examination of AI in high-stakes decision-making contexts.
+                    </div>
+                    
+                    <h3>English Language Arts - Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Think-Pair-Share and perspective card activities require students to collaborate effectively, building on partners' reasoning about fairness while clearly expressing their own analysis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Whole-class synthesis requires students to identify where perspectives aligned and conflicted, synthesizing insights from judges, defendants, administrators, and designers.</div>
+                    </div>
+                    
+                    <h3>English Language Arts - Writing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Field journal prompts require students to argue for their position on fairness tradeoffs, supporting claims with evidence from the COMPAS case study.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">W.11-12.9</div>
+                        <div class="standard-description">Draw evidence from informational texts to support analysis, reflection, and research.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students draw evidence from the Key Concepts reading to support their analysis of how training data shapes risk assessment outputs.</div>
+                    </div>
+                    
+                    <h3>Social Studies</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">US.5.3</div>
+                        <div class="standard-description">Evaluate the effectiveness of the judicial branch in protecting individual rights.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students evaluate how algorithmic tools may support or complicate the judicial branch's role in protecting individual rights, examining transparency and due process concerns.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses speaking/listening, writing, and reading standards through collaborative discussion and analysis of AI in high-stakes contexts.
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Multiple discussion structures (Think-Pair-Share, perspective groups, whole-class synthesis) require students to build collaboratively while expressing their own reasoning clearly.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.A</div>
+                        <div class="standard-description">Come to discussions prepared, having read material under study; explicitly draw on that preparation by referring to evidence from texts to stimulate a thoughtful, well-reasoned exchange.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Silent reading of Key Concepts prepares students for discussion; subsequent activities explicitly require drawing on that reading to support claims about fairness.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Perspective card activity and whole-class synthesis explicitly require responding to diverse stakeholder viewpoints and synthesizing insights across positions.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Group share-outs require clear, logical presentation of assigned perspective's key insights, supported by evidence from the case study.</div>
+                    </div>
+                    
+                    <h3>Writing Standards</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.1</div>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics, using valid reasoning and relevant evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Field journal reflections require argumentative writing supporting claims about fairness tradeoffs with evidence and valid reasoning.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.W.11-12.1.B</div>
+                        <div class="standard-description">Develop claims and counterclaims fairly, supplying evidence for each while pointing out the strengths and limitations of both.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Fairness Tradeoffs prompt explicitly requires students to explain their position while acknowledging why someone might reasonably choose differently.</div>
+                    </div>
+                    
+                    <h3>Reading Standards for Informational Text</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.11-12.1</div>
+                        <div class="standard-description">Cite strong textual evidence to support analysis of what the text says explicitly as well as inferences drawn from the text.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Discussion and writing activities require students to cite evidence from the Key Concepts reading to support their analysis of how risk assessments function.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses digital citizenship, computational thinking, and knowledge construction standards through critical analysis of AI systems.
+                    </div>
+                    
+                    <h3>Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">2.a</div>
+                        <div class="standard-description">Students cultivate and manage their digital identity and reputation and are aware of the permanence of their actions in the digital world.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students examine how digital records (arrest histories, court appearances) become training data that shapes algorithmic scores—understanding how past digital footprints influence future outcomes.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">2.b</div>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Discussion of algorithmic fairness raises ethical questions about how technology should be used in high-stakes decisions, developing students' ethical reasoning about technology.</div>
+                    </div>
+                    
+                    <h3>Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.b</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students evaluate how the same data can support different conclusions about fairness, recognizing that both the COMPAS researchers and the company offered credible interpretations.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3.d</div>
+                        <div class="standard-description">Students build knowledge by exploring real-world issues and problems, developing ideas and theories and pursuing answers.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> The COMPAS case study presents a real-world issue where students develop and refine their understanding of how fairness should be measured in algorithmic systems.</div>
+                    </div>
+                    
+                    <h3>Computational Thinker</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.c</div>
+                        <div class="standard-description">Students break problems into component parts, extract key information, and develop descriptive models to understand complex systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students break down the risk assessment system into components (training data, pattern learning, score output, human interpretation) to understand how the overall system behaves.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.d</div>
+                        <div class="standard-description">Students understand how automation works and use algorithmic thinking to analyze and solve problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students develop understanding of how automated risk assessment works, connecting to Chapter 4's framework about pattern learning and defaults.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 addresses impacts of computing and data standards through analysis of AI systems in high-stakes contexts.
+                    </div>
+                    
+                    <h3>Impacts of Computing</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students evaluate how algorithmic risk assessment impacts judicial practices, examining effects on individuals, communities, and the justice system as a whole.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-25</div>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> While students don't build artifacts in this lesson, they develop frameworks for evaluating bias in algorithmic systems—understanding what "testing for fairness" means when different measures conflict.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-26</div>
+                        <div class="standard-description">Demonstrate ways a given algorithm applies to problems across disciplines.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students connect pattern-learning algorithms from Chapter 4 (studied in educational contexts) to criminal justice applications, seeing how the same algorithmic behavior operates across domains.</div>
+                    </div>
+                    
+                    <h3>Data and Analysis</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-11</div>
+                        <div class="standard-description">Create interactive data visualizations using software tools to help others better understand real-world phenomena.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students interpret data about algorithmic performance (accuracy rates, error distributions) to understand real-world implications of risk assessment tools.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-12</div>
+                        <div class="standard-description">Create computational models that represent the relationships among different elements of data collected from a phenomenon.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students develop mental models of how risk assessments relate inputs (record data) to outputs (scores), understanding how training data shapes these relationships.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 6.3 strongly aligns with the C3 Framework's emphasis on inquiry, analysis, and civic engagement through examination of AI in government decision-making.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question reflects an enduring issue in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> The Question Inventory at the lesson's opening asks students to generate questions about AI in criminal justice, connecting to enduring issues of fairness, due process, and equal protection.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.5.9-12</div>
+                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students examine a case study based on public data analysis, understanding how investigative journalism and academic research can illuminate algorithmic systems.</div>
+                    </div>
+                    
+                    <h3>Dimension 2: Applying Disciplinary Tools and Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.3.9-12</div>
+                        <div class="standard-description">Analyze the impact of constitutionally defined rights on individuals and society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students analyze how due process and equal protection principles apply to algorithmic decision-making, examining impacts on defendants and the justice system.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.6.9-12</div>
+                        <div class="standard-description">Critique relationships among governments, civil societies, and economic markets.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students examine the relationship between government courts, private companies that build risk assessment tools, and the individuals affected by their use.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.10.9-12</div>
+                        <div class="standard-description">Analyze the impact of civic participation and political engagement on various systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students consider how public scrutiny (like the COMPAS investigation) can impact algorithmic accountability, connecting civic engagement to technology governance.</div>
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources while using the origin, structure, and context to guide the selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students gather information from the case study reading while recognizing that researchers and the tool's creators interpreted the same data differently.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.3.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to support claims, noting the strengths and limitations of the evidence.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students identify evidence for different fairness measures while noting limitations—overall accuracy data supports one conclusion; error distribution data supports another.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Field journal prompts require students to construct arguments about fairness tradeoffs using evidence from the case study and reasoning from Chapter 4.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.2.9-12</div>
+                        <div class="standard-description">Construct explanations using reasoning, examples, and details with relevant information and data.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students construct explanations of how risk assessments learn from data, using Chapter 4's framework and specific examples from the COMPAS case.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Students apply both technical (how algorithms learn) and civic (due process, equal protection) lenses to understand algorithmic fairness challenges.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 6.3 Alignment:</strong> Through perspective-taking activities, students consider how different stakeholders might address algorithmic fairness concerns—from transparency measures to human oversight requirements.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
